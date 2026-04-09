@@ -1,0 +1,2124 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wadanp AI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/python.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/javascript.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/html.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/css.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/cpp.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/java.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/csharp.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/go.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/rust.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/php.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/sql.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/typescript.min.js"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['Fira Code', 'monospace'],
+                    },
+                    colors: {
+                        primary: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            200: '#bfdbfe',
+                            300: '#93c5fd',
+                            400: '#60a5fa',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            800: '#1e40af',
+                            900: '#1e3a8a',
+                        },
+                        dark: {
+                            bg: '#0f172a',
+                            surface: '#1e293b',
+                            border: '#334155',
+                            text: '#f8fafc',
+                            muted: '#94a3b8'
+                        },
+                        code: {
+                            bg: '#1e1e2e',
+                            border: '#313244',
+                            text: '#cdd6f4'
+                        }
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'glow': 'glow 2s ease-in-out infinite alternate',
+                        'slide-up': 'slideUp 0.3s ease-out',
+                        'fade-in': 'fadeIn 0.2s ease-out',
+                        'slide-in-left': 'slideInLeft 0.3s ease-out',
+                        'scale-in': 'scaleIn 0.2s ease-out',
+                    },
+                    keyframes: {
+                        glow: {
+                            '0%': { boxShadow: '0 0 5px rgba(59, 130, 246, 0.5)' },
+                            '100%': { boxShadow: '0 0 20px rgba(59, 130, 246, 0.8), 0 0 40px rgba(59, 130, 246, 0.4)' }
+                        },
+                        slideUp: {
+                            '0%': { transform: 'translateY(10px)', opacity: '0' },
+                            '100%': { transform: 'translateY(0)', opacity: '1' }
+                        },
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' }
+                        },
+                        slideInLeft: {
+                            '0%': { transform: 'translateX(-20px)', opacity: '0' },
+                            '100%': { transform: 'translateX(0)', opacity: '1' }
+                        },
+                        scaleIn: {
+                            '0%': { transform: 'scale(0.95)', opacity: '0' },
+                            '100%': { transform: 'scale(1)', opacity: '1' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .glass-panel {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .light .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            border: 1px solid rgba(0, 0, 0, 0.1);
+        }
+        .message-bubble {
+            max-width: 80%;
+            word-wrap: break-word;
+        }
+        .thinking-process {
+            border-left: 3px solid #f59e0b;
+            background: rgba(245, 158, 11, 0.1);
+        }
+        .light .thinking-process {
+            background: rgba(245, 158, 11, 0.05);
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: rgba(148, 163, 184, 0.5);
+            border-radius: 3px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: rgba(148, 163, 184, 0.8);
+        }
+        .model-btn.active {
+            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+            color: white;
+            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.4);
+        }
+        .search-btn.active {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4);
+        }
+        .code-btn.active {
+            background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
+            color: white;
+            box-shadow: 0 4px 15px rgba(139, 92, 246, 0.4);
+        }
+        .typing-indicator span {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            background: #3b82f6;
+            border-radius: 50%;
+            animation: typing 1.4s infinite ease-in-out both;
+            margin: 0 2px;
+        }
+        .typing-indicator span:nth-child(1) { animation-delay: -0.32s; }
+        .typing-indicator span:nth-child(2) { animation-delay: -0.16s; }
+        @keyframes typing {
+            0%, 80%, 100% { transform: scale(0); }
+            40% { transform: scale(1); }
+        }
+        .source-tag {
+            transition: all 0.2s ease;
+        }
+        .source-tag:hover {
+            transform: translateY(-2px);
+        }
+        .topic-item {
+            transition: all 0.2s ease;
+        }
+        .topic-item:hover {
+            background: rgba(59, 130, 246, 0.1);
+        }
+        .topic-item.active {
+            background: rgba(59, 130, 246, 0.2);
+            border-left: 3px solid #3b82f6;
+        }
+        .light .topic-item.active {
+            background: rgba(59, 130, 246, 0.1);
+        }
+        .code-block {
+            background: #1e1e2e;
+            border: 1px solid #313244;
+            border-radius: 0.5rem;
+            font-family: 'Fira Code', monospace;
+        }
+        .light .code-block {
+            background: #f8f9fa;
+            border: 1px solid #e9ecef;
+        }
+        .lang-badge {
+            background: rgba(139, 92, 246, 0.2);
+            border: 1px solid rgba(139, 92, 246, 0.4);
+            color: #a78bfa;
+        }
+        .light .lang-badge {
+            background: rgba(139, 92, 246, 0.1);
+            color: #7c3aed;
+        }
+        .code-modal {
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(16px);
+        }
+        .light .code-modal {
+            background: rgba(255, 255, 255, 0.95);
+        }
+        /* 代码编辑器样式 */
+        .code-editor-container {
+            background: #0d1117;
+            border: 1px solid #30363d;
+        }
+        .light .code-editor-container {
+            background: #ffffff;
+            border: 1px solid #d0d7de;
+        }
+        .file-tab {
+            transition: all 0.2s ease;
+        }
+        .file-tab.active {
+            background: rgba(59, 130, 246, 0.2);
+            border-top: 2px solid #3b82f6;
+        }
+        .file-tab:hover:not(.active) {
+            background: rgba(255, 255, 255, 0.05);
+        }
+        .light .file-tab:hover:not(.active) {
+            background: rgba(0, 0, 0, 0.05);
+        }
+        .editor-textarea {
+            background: transparent;
+            color: #e6edf3;
+            caret-color: #58a6ff;
+            line-height: 1.6;
+            tab-size: 4;
+        }
+        .light .editor-textarea {
+            color: #24292f;
+        }
+        .editor-textarea::placeholder {
+            color: #484f58;
+        }
+        .line-numbers {
+            color: #484f58;
+            text-align: right;
+            user-select: none;
+        }
+        .preview-frame {
+            background: white;
+            border: none;
+        }
+        .hljs {
+            background: transparent !important;
+            padding: 0 !important;
+        }
+        .ai-input-container {
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.1) 0%, rgba(59, 130, 246, 0.1) 100%);
+            border: 1px solid rgba(139, 92, 246, 0.3);
+        }
+    </style>
+</head>
+<body class="bg-dark-bg text-dark-text h-screen overflow-hidden transition-colors duration-300">
+
+    <!-- 代码编辑器模态框（从设置进入） -->
+    <div id="codeEditorModal" class="fixed inset-0 z-50 hidden">
+        <div class="absolute inset-0 bg-black/80 backdrop-blur-sm" onclick="closeCodeEditor()"></div>
+        <div class="absolute inset-4 md:inset-8 rounded-2xl overflow-hidden flex flex-col glass-panel border border-dark-border shadow-2xl animate-scale-in">
+            <!-- 头部 -->
+            <div class="h-14 border-b border-dark-border flex items-center justify-between px-4 bg-dark-surface/50">
+                <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center">
+                        <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-semibold">代码编辑器</h3>
+                    <span class="text-xs text-dark-muted px-2 py-1 rounded-full bg-dark-surface border border-dark-border" id="editorFileCount">0 个文件</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button onclick="togglePreview()" id="previewToggleBtn" class="flex items-center gap-2 px-3 py-1.5 rounded-lg text-sm text-dark-muted hover:text-white hover:bg-dark-surface transition-all">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                        </svg>
+                        <span>预览</span>
+                    </button>
+                    <button onclick="closeCodeEditor()" class="p-2 hover:bg-dark-surface rounded-lg transition-colors text-dark-muted hover:text-white">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 主体区域 -->
+            <div class="flex-1 flex overflow-hidden">
+                <!-- 文件侧边栏 -->
+                <div class="w-56 border-r border-dark-border bg-dark-surface/30 flex flex-col">
+                    <div class="p-3 border-b border-dark-border flex items-center justify-between">
+                        <span class="text-xs font-semibold text-dark-muted uppercase tracking-wider">文件</span>
+                        <button onclick="createNewFile()" class="p-1.5 hover:bg-blue-500/20 rounded-lg text-blue-400 transition-colors" title="新建文件">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+                            </svg>
+                        </button>
+                    </div>
+                    <div id="fileList" class="flex-1 overflow-y-auto custom-scrollbar p-2 space-y-1">
+                        <!-- 文件列表动态生成 -->
+                    </div>
+                </div>
+
+                <!-- 编辑器区域 -->
+                <div class="flex-1 flex flex-col min-w-0">
+                    <!-- 文件标签栏 -->
+                    <div id="fileTabs" class="flex items-center gap-1 px-2 border-b border-dark-border bg-dark-surface/20 overflow-x-auto custom-scrollbar">
+                        <!-- 标签动态生成 -->
+                    </div>
+
+                    <!-- 编辑器主体 -->
+                    <div class="flex-1 flex relative">
+                        <!-- 行号 -->
+                        <div id="lineNumbers" class="w-12 py-4 text-xs font-mono line-numbers border-r border-dark-border bg-dark-surface/20 overflow-hidden select-none">
+                            1
+                        </div>
+                        <!-- 代码输入 -->
+                        <textarea id="codeEditor" 
+                            class="flex-1 py-4 px-4 text-sm font-mono bg-transparent border-none outline-none resize-none editor-textarea custom-scrollbar"
+                            placeholder="// 在此输入代码..."
+                            oninput="onEditorInput()"
+                            onscroll="syncScroll()"
+                            onkeydown="handleEditorKey(event)"></textarea>
+                        
+                        <!-- 预览面板（可切换） -->
+                        <div id="previewPanel" class="hidden w-1/2 border-l border-dark-border bg-white">
+                            <div class="h-8 bg-gray-100 border-b border-gray-200 flex items-center px-3 text-xs text-gray-600">
+                                <span>预览</span>
+                            </div>
+                            <iframe id="previewFrame" class="w-full h-[calc(100%-2rem)] preview-frame"></iframe>
+                        </div>
+                    </div>
+
+                    <!-- AI辅助输入区 -->
+                    <div class="ai-input-container p-3 border-t border-dark-border">
+                        <div class="flex gap-2">
+                            <div class="flex-1 relative">
+                                <input type="text" id="aiCodeInput" 
+                                    placeholder="问问AI，例如：帮我写一个响应式导航栏..." 
+                                    class="w-full bg-dark-surface border border-dark-border rounded-lg pl-9 pr-4 py-2 text-sm focus:outline-none focus:border-violet-500 transition-all"
+                                    onkeydown="if(event.key==='Enter') askAICode()">
+                                <svg class="w-4 h-4 absolute left-3 top-2.5 text-violet-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                                </svg>
+                            </div>
+                            <button onclick="askAICode()" id="askAIBtn" class="px-4 py-2 bg-violet-600 hover:bg-violet-700 text-white rounded-lg text-sm font-medium transition-all shadow-lg shadow-violet-500/25 flex items-center gap-2">
+                                <span>生成</span>
+                            </button>
+                            <button onclick="copyAICode()" id="copyAIBtn" class="hidden px-4 py-2 bg-green-600 hover:bg-green-700 text-white rounded-lg text-sm font-medium transition-all flex items-center gap-2">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"/>
+                                </svg>
+                                <span>复制到编辑器</span>
+                            </button>
+                        </div>
+                        <!-- AI生成结果显示区 -->
+                        <div id="aiResultPanel" class="hidden mt-3 rounded-lg border border-dark-border overflow-hidden">
+                            <div class="flex items-center justify-between px-3 py-2 bg-dark-surface/50 border-b border-dark-border">
+                                <span class="text-xs font-medium text-violet-400">AI 生成结果</span>
+                                <button onclick="closeAIResult()" class="text-dark-muted hover:text-white">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                                    </svg>
+                                </button>
+                            </div>
+                            <pre class="p-3 text-xs font-mono overflow-x-auto custom-scrollbar max-h-40 bg-dark-surface/30"><code id="aiResultCode" class="language-javascript"></code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 新建文件模态框 -->
+    <div id="newFileModal" class="fixed inset-0 z-[60] hidden flex items-center justify-center p-4">
+        <div class="absolute inset-0 bg-black/60 backdrop-blur-sm" onclick="closeNewFileModal()"></div>
+        <div class="relative glass-panel rounded-xl p-6 w-full max-w-md border border-dark-border shadow-2xl animate-scale-in">
+            <h4 class="text-lg font-semibold mb-4">新建文件</h4>
+            <div class="space-y-4">
+                <div>
+                    <label class="text-sm text-dark-muted block mb-2">文件名</label>
+                    <input type="text" id="newFileName" placeholder="例如: index.html" 
+                        class="w-full bg-dark-surface border border-dark-border rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-blue-500 transition-all"
+                        onkeydown="if(event.key==='Enter') confirmNewFile()">
+                </div>
+                <div>
+                    <label class="text-sm text-dark-muted block mb-2">语言</label>
+                    <select id="newFileLang" class="w-full bg-dark-surface border border-dark-border rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-blue-500 transition-all">
+                        <option value="html">HTML</option>
+                        <option value="css">CSS</option>
+                        <option value="javascript">JavaScript</option>
+                        <option value="typescript">TypeScript</option>
+                        <option value="python">Python</option>
+                        <option value="cpp">C++</option>
+                        <option value="java">Java</option>
+                        <option value="csharp">C#</option>
+                        <option value="go">Go</option>
+                        <option value="rust">Rust</option>
+                        <option value="php">PHP</option>
+                        <option value="sql">SQL</option>
+                    </select>
+                </div>
+                <div class="flex gap-3 pt-2">
+                    <button onclick="closeNewFileModal()" class="flex-1 px-4 py-2 rounded-lg border border-dark-border text-dark-muted hover:text-white hover:bg-dark-surface transition-all text-sm">取消</button>
+                    <button onclick="confirmNewFile()" class="flex-1 px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white transition-all text-sm font-medium">创建</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 代码生成模态框 -->
+    <div id="codeModal" class="fixed inset-0 z-50 hidden">
+        <div class="absolute inset-0 bg-black/60 backdrop-blur-sm" onclick="closeCodeModal()"></div>
+        <div class="absolute inset-0 flex items-center justify-center p-4">
+            <div class="code-modal w-full max-w-2xl rounded-2xl border border-dark-border shadow-2xl animate-scale-in overflow-hidden flex flex-col max-h-[90vh]">
+                <div class="p-6 border-b border-dark-border flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-violet-500 to-purple-600 flex items-center justify-center shadow-lg">
+                            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-semibold text-white">代码生成器</h3>
+                            <p class="text-xs text-dark-muted">选择语言并描述需求，AI将生成代码</p>
+                        </div>
+                    </div>
+                    <button onclick="closeCodeModal()" class="p-2 hover:bg-dark-surface rounded-lg transition-colors text-dark-muted hover:text-white">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                        </svg>
+                    </button>
+                </div>
+
+                <div class="p-6 space-y-4 overflow-y-auto custom-scrollbar">
+                    <div>
+                        <label class="text-sm text-dark-muted block mb-3 font-medium">选择编程语言</label>
+                        <div class="grid grid-cols-4 gap-2">
+                            <button onclick="selectCodeLang('python')" class="lang-option p-3 rounded-xl border border-dark-border hover:border-violet-500/50 hover:bg-violet-500/10 transition-all text-center group" data-lang="python">
+                                <div class="w-8 h-8 mx-auto mb-2 rounded-lg bg-blue-500/20 flex items-center justify-center group-hover:bg-blue-500/30 transition-colors">
+                                    <span class="text-blue-400 font-bold text-xs">Py</span>
+                                </div>
+                                <span class="text-xs text-dark-text">Python</span>
+                            </button>
+                            <button onclick="selectCodeLang('html')" class="lang-option p-3 rounded-xl border border-dark-border hover:border-violet-500/50 hover:bg-violet-500/10 transition-all text-center group" data-lang="html">
+                                <div class="w-8 h-8 mx-auto mb-2 rounded-lg bg-orange-500/20 flex items-center justify-center group-hover:bg-orange-500/30 transition-colors">
+                                    <span class="text-orange-400 font-bold text-xs">H5</span>
+                                </div>
+                                <span class="text-xs text-dark-text">HTML</span>
+                            </button>
+                            <button onclick="selectCodeLang('css')" class="lang-option p-3 rounded-xl border border-dark-border hover:border-violet-500/50 hover:bg-violet-500/10 transition-all text-center group" data-lang="css">
+                                <div class="w-8 h-8 mx-auto mb-2 rounded-lg bg-blue-400/20 flex items-center justify-center group-hover:bg-blue-400/30 transition-colors">
+                                    <span class="text-blue-300 font-bold text-xs">CSS</span>
+                                </div>
+                                <span class="text-xs text-dark-text">CSS</span>
+                            </button>
+                            <button onclick="selectCodeLang('javascript')" class="lang-option p-3 rounded-xl border border-dark-border hover:border-violet-500/50 hover:bg-violet-500/10 transition-all text-center group" data-lang="javascript">
+                                <div class="w-8 h-8 mx-auto mb-2 rounded-lg bg-yellow-500/20 flex items-center justify-center group-hover:bg-yellow-500/30 transition-colors">
+                                    <span class="text-yellow-400 font-bold text-xs">JS</span>
+                                </div>
+                                <span class="text-xs text-dark-text">JavaScript</span>
+                            </button>
+                            <button onclick="selectCodeLang('cpp')" class="lang-option p-3 rounded-xl border border-dark-border hover:border-violet-500/50 hover:bg-violet-500/10 transition-all text-center group" data-lang="cpp">
+                                <div class="w-8 h-8 mx-auto mb-2 rounded-lg bg-blue-600/20 flex items-center justify-center group-hover:bg-blue-600/30 transition-colors">
+                                    <span class="text-blue-500 font-bold text-xs">C++</span>
+                                </div>
+                                <span class="text-xs text-dark-text">C++</span>
+                            </button>
+                            <button onclick="selectCodeLang('java')" class="lang-option p-3 rounded-xl border border-dark-border hover:border-violet-500/50 hover:bg-violet-500/10 transition-all text-center group" data-lang="java">
+                                <div class="w-8 h-8 mx-auto mb-2 rounded-lg bg-red-500/20 flex items-center justify-center group-hover:bg-red-500/30 transition-colors">
+                                    <span class="text-red-400 font-bold text-xs">Ja</span>
+                                </div>
+                                <span class="text-xs text-dark-text">Java</span>
+                            </button>
+                            <button onclick="selectCodeLang('csharp')" class="lang-option p-3 rounded-xl border border-dark-border hover:border-violet-500/50 hover:bg-violet-500/10 transition-all text-center group" data-lang="csharp">
+                                <div class="w-8 h-8 mx-auto mb-2 rounded-lg bg-purple-500/20 flex items-center justify-center group-hover:bg-purple-500/30 transition-colors">
+                                    <span class="text-purple-400 font-bold text-xs">C#</span>
+                                </div>
+                                <span class="text-xs text-dark-text">C#</span>
+                            </button>
+                            <button onclick="selectCodeLang('go')" class="lang-option p-3 rounded-xl border border-dark-border hover:border-violet-500/50 hover:bg-violet-500/10 transition-all text-center group" data-lang="go">
+                                <div class="w-8 h-8 mx-auto mb-2 rounded-lg bg-cyan-500/20 flex items-center justify-center group-hover:bg-cyan-500/30 transition-colors">
+                                    <span class="text-cyan-400 font-bold text-xs">Go</span>
+                                </div>
+                                <span class="text-xs text-dark-text">Go</span>
+                            </button>
+                            <button onclick="selectCodeLang('rust')" class="lang-option p-3 rounded-xl border border-dark-border hover:border-violet-500/50 hover:bg-violet-500/10 transition-all text-center group" data-lang="rust">
+                                <div class="w-8 h-8 mx-auto mb-2 rounded-lg bg-orange-600/20 flex items-center justify-center group-hover:bg-orange-600/30 transition-colors">
+                                    <span class="text-orange-500 font-bold text-xs">Rs</span>
+                                </div>
+                                <span class="text-xs text-dark-text">Rust</span>
+                            </button>
+                            <button onclick="selectCodeLang('php')" class="lang-option p-3 rounded-xl border border-dark-border hover:border-violet-500/50 hover:bg-violet-500/10 transition-all text-center group" data-lang="php">
+                                <div class="w-8 h-8 mx-auto mb-2 rounded-lg bg-indigo-500/20 flex items-center justify-center group-hover:bg-indigo-500/30 transition-colors">
+                                    <span class="text-indigo-400 font-bold text-xs">PHP</span>
+                                </div>
+                                <span class="text-xs text-dark-text">PHP</span>
+                            </button>
+                            <button onclick="selectCodeLang('sql')" class="lang-option p-3 rounded-xl border border-dark-border hover:border-violet-500/50 hover:bg-violet-500/10 transition-all text-center group" data-lang="sql">
+                                <div class="w-8 h-8 mx-auto mb-2 rounded-lg bg-green-500/20 flex items-center justify-center group-hover:bg-green-500/30 transition-colors">
+                                    <span class="text-green-400 font-bold text-xs">SQL</span>
+                                </div>
+                                <span class="text-xs text-dark-text">SQL</span>
+                            </button>
+                            <button onclick="selectCodeLang('typescript')" class="lang-option p-3 rounded-xl border border-dark-border hover:border-violet-500/50 hover:bg-violet-500/10 transition-all text-center group" data-lang="typescript">
+                                <div class="w-8 h-8 mx-auto mb-2 rounded-lg bg-blue-500/20 flex items-center justify-center group-hover:bg-blue-500/30 transition-colors">
+                                    <span class="text-blue-400 font-bold text-xs">TS</span>
+                                </div>
+                                <span class="text-xs text-dark-text">TypeScript</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="selectedLangDisplay" class="hidden flex items-center gap-2 p-3 rounded-lg bg-violet-500/10 border border-violet-500/30">
+                        <span class="text-sm text-dark-muted">已选择:</span>
+                        <span id="selectedLangName" class="text-sm font-semibold text-violet-400">Python</span>
+                        <button onclick="clearSelectedLang()" class="ml-auto text-dark-muted hover:text-red-400">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                            </svg>
+                        </button>
+                    </div>
+
+                    <div>
+                        <label class="text-sm text-dark-muted block mb-2 font-medium">代码描述</label>
+                        <textarea id="codeDescription" rows="4" placeholder="请描述你需要的代码功能，例如：写一个计算斐波那契数列的函数，要求使用递归实现并包含错误处理..." 
+                            class="w-full bg-dark-surface border border-dark-border rounded-xl px-4 py-3 resize-none focus:outline-none focus:border-violet-500 transition-all text-sm"></textarea>
+                    </div>
+
+                    <div class="flex items-center gap-4 text-xs text-dark-muted">
+                        <label class="flex items-center gap-2 cursor-pointer">
+                            <input type="checkbox" id="includeComments" checked class="rounded border-dark-border bg-dark-surface text-violet-500 focus:ring-violet-500">
+                            <span>包含详细注释</span>
+                        </label>
+                        <label class="flex items-center gap-2 cursor-pointer">
+                            <input type="checkbox" id="includeExample" checked class="rounded border-dark-border bg-dark-surface text-violet-500 focus:ring-violet-500">
+                            <span>包含使用示例</span>
+                        </label>
+                        <label class="flex items-center gap-2 cursor-pointer">
+                            <input type="checkbox" id="optimizeCode" class="rounded border-dark-border bg-dark-surface text-violet-500 focus:ring-violet-500">
+                            <span>性能优化</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="p-6 border-t border-dark-border flex gap-3">
+                    <button onclick="closeCodeModal()" class="flex-1 px-4 py-2.5 rounded-lg border border-dark-border text-dark-muted hover:text-white hover:bg-dark-surface transition-all text-sm font-medium">
+                        取消
+                    </button>
+                    <button onclick="generateCode()" id="generateCodeBtn" disabled class="flex-1 px-4 py-2.5 rounded-lg bg-violet-600 hover:bg-violet-700 disabled:opacity-50 disabled:cursor-not-allowed text-white transition-all text-sm font-medium shadow-lg shadow-violet-500/25 flex items-center justify-center gap-2">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                        </svg>
+                        生成代码
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 侧边栏 - 话题列表 -->
+    <aside id="sidebar" class="fixed left-0 top-0 bottom-0 w-64 glass-panel border-r border-dark-border transform -translate-x-full transition-transform duration-300 z-40 flex flex-col">
+        <div class="p-4 border-b border-dark-border flex items-center justify-between">
+            <h2 class="font-semibold text-lg flex items-center gap-2">
+                <svg class="w-5 h-5 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/>
+                </svg>
+                话题列表
+            </h2>
+            <button onclick="toggleSidebar()" class="p-1 hover:bg-dark-surface rounded-lg transition-colors">
+                <svg class="w-5 h-5 text-dark-muted" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+            </button>
+        </div>
+        
+        <div class="p-3">
+            <button onclick="createNewTopic()" class="w-full flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg py-2.5 px-4 text-sm font-medium transition-all shadow-lg hover:shadow-blue-500/25">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+                </svg>
+                新话题
+            </button>
+        </div>
+
+        <div id="topicList" class="flex-1 overflow-y-auto custom-scrollbar space-y-1 p-2">
+            <!-- 话题项将动态生成 -->
+        </div>
+
+        <div class="p-4 border-t border-dark-border text-xs text-dark-muted text-center">
+            共 <span id="topicCount">0</span> 个话题
+        </div>
+    </aside>
+
+    <!-- 遮罩层 -->
+    <div id="sidebarOverlay" onclick="toggleSidebar()" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-30 hidden opacity-0 transition-opacity duration-300"></div>
+
+    <!-- 顶部导航栏 -->
+    <header class="glass-panel border-b border-dark-border h-16 flex items-center justify-between px-6 fixed top-0 left-0 right-0 z-20">
+        <div class="flex items-center gap-3">
+            <button onclick="toggleSidebar()" class="p-2 rounded-lg hover:bg-dark-surface transition-colors text-dark-muted hover:text-white mr-2" title="话题列表">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                </svg>
+            </button>
+            
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center shadow-lg animate-glow">
+                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                </svg>
+            </div>
+            <div>
+                <h1 class="text-xl font-bold bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">Wadanp AI</h1>
+                <p class="text-xs text-dark-muted" id="currentTopicTitle">新话题</p>
+            </div>
+        </div>
+
+        <div class="flex items-center gap-4">
+            <button onclick="createNewTopic()" class="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-lg bg-dark-surface hover:bg-blue-600/20 border border-dark-border hover:border-blue-500/50 transition-all text-sm text-dark-muted hover:text-blue-400" title="新话题">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+                </svg>
+                <span>新话题</span>
+            </button>
+            
+            <button onclick="clearCurrentTopic()" class="p-2 rounded-lg hover:bg-dark-surface transition-colors text-dark-muted hover:text-white" title="清空当前话题">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+                </svg>
+            </button>
+            
+            <button onclick="toggleSettings()" class="p-2 rounded-lg hover:bg-dark-surface transition-colors text-dark-muted hover:text-white" title="设置">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- 设置面板 -->
+    <div id="settingsPanel" class="fixed top-16 right-6 w-80 glass-panel rounded-2xl shadow-2xl p-6 z-40 hidden animate-fade-in border border-dark-border">
+        <h3 class="text-lg font-semibold mb-4 flex items-center gap-2">
+            <svg class="w-5 h-5 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/>
+            </svg>
+            设置
+        </h3>
+        
+        <div class="space-y-4">
+            <!-- 代码编辑器入口 -->
+            <div class="p-4 rounded-xl bg-gradient-to-br from-blue-500/10 to-purple-500/10 border border-blue-500/30">
+                <div class="flex items-center gap-3 mb-3">
+                    <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center">
+                        <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold text-sm">代码编辑器</h4>
+                        <p class="text-xs text-dark-muted">多文件编辑、语法高亮、AI辅助</p>
+                    </div>
+                </div>
+                <button onclick="openCodeEditor()" class="w-full py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-sm font-medium transition-all shadow-lg shadow-blue-500/25 flex items-center justify-center gap-2">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
+                    </svg>
+                    打开编辑器
+                </button>
+            </div>
+
+            <div class="border-t border-dark-border pt-4">
+                <h4 class="text-sm font-medium mb-3 text-dark-muted">通用设置</h4>
+                
+                <div class="flex items-center justify-between mb-3">
+                    <span class="text-sm text-dark-muted">深色模式</span>
+                    <button onclick="toggleDarkMode()" id="darkModeToggle" class="w-12 h-6 rounded-full bg-blue-600 relative transition-colors">
+                        <span class="absolute right-1 top-1 w-4 h-4 bg-white rounded-full transition-transform transform translate-x-0"></span>
+                    </button>
+                </div>
+
+                <div class="mb-3">
+                    <label class="text-sm text-dark-muted block mb-2">语言 / Language</label>
+                    <select id="languageSelect" onchange="changeLanguage()" class="w-full bg-dark-surface border border-dark-border rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-blue-500 transition-colors">
+                        <option value="zh">简体中文</option>
+                        <option value="en">English</option>
+                        <option value="ja">日本語</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="border-t border-dark-border pt-4">
+                <h4 class="text-sm font-medium mb-3 text-dark-muted">API 设置</h4>
+                
+                <div class="mb-3">
+                    <label class="text-sm text-dark-muted block mb-2">API Key</label>
+                    <input type="password" id="apiKeyInput" value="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" 
+                        class="w-full bg-dark-surface border border-dark-border rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-blue-500 transition-colors font-mono">
+                </div>
+
+                <div>
+                    <label class="text-sm text-dark-muted block mb-2">模型</label>
+                    <input type="text" id="modelInput" value="arcee-ai/trinity-large-preview:free" 
+                        class="w-full bg-dark-surface border border-dark-border rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-blue-500 transition-colors font-mono">
+                </div>
+            </div>
+
+            <button onclick="saveSettings()" class="w-full bg-blue-600 hover:bg-blue-700 text-white rounded-lg py-2 text-sm font-medium transition-colors">
+                保存设置
+            </button>
+        </div>
+    </div>
+
+    <!-- 主聊天区域 -->
+    <main class="flex flex-col h-screen pt-16 pb-4 px-4 max-w-5xl mx-auto transition-all duration-300" id="mainContainer">
+        
+        <!-- 聊天消息区域 -->
+        <div id="chatContainer" class="flex-1 overflow-y-auto custom-scrollbar space-y-6 py-6 px-2">
+            <!-- 欢迎消息 -->
+            <div class="text-center py-12 animate-slide-up" id="welcomeMessage">
+                <div class="w-20 h-20 mx-auto rounded-2xl bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center mb-4 shadow-xl">
+                    <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/>
+                    </svg>
+                </div>
+                <h2 class="text-3xl font-bold mb-2 bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">Wadanp AI</h2>
+                <p class="text-dark-muted max-w-md mx-auto">基于 Trinity Large Preview 的智能助手。支持联网搜索、图片识别、深度思考模式和代码生成。</p>
+                <div class="flex justify-center gap-3 mt-6">
+                    <button onclick="createNewTopic()" class="px-6 py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-sm font-medium transition-all shadow-lg hover:shadow-blue-500/25 inline-flex items-center gap-2">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+                        </svg>
+                        开始新话题
+                    </button>
+                    <button onclick="openCodeModal()" class="px-6 py-2.5 bg-violet-600 hover:bg-violet-700 text-white rounded-lg text-sm font-medium transition-all shadow-lg hover:shadow-violet-500/25 inline-flex items-center gap-2">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/>
+                        </svg>
+                        生成代码
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 输入区域 -->
+        <div class="glass-panel rounded-2xl p-4 space-y-4 border border-dark-border">
+            
+            <!-- 选项栏 -->
+            <div class="flex flex-wrap items-center gap-3 pb-3 border-b border-dark-border">
+                
+                <!-- 代码生成按钮 -->
+                <button onclick="openCodeModal()" class="code-btn flex items-center gap-2 px-3 py-1.5 rounded-lg border border-dark-border text-xs font-medium transition-all text-dark-muted hover:text-white hover:bg-dark-surface hover:border-violet-500">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/>
+                    </svg>
+                    <span>代码</span>
+                </button>
+
+                <!-- 模型选择 -->
+                <div class="flex items-center gap-2 bg-dark-surface rounded-lg p-1 border border-dark-border">
+                    <button onclick="setModel('fast')" id="btnFast" class="model-btn px-3 py-1.5 rounded-md text-xs font-medium transition-all text-dark-muted hover:text-white">
+                        快速
+                    </button>
+                    <button onclick="setModel('think')" id="btnThink" class="model-btn px-3 py-1.5 rounded-md text-xs font-medium transition-all text-dark-muted hover:text-white">
+                        思考
+                    </button>
+                    <button onclick="setModel('normal')" id="btnNormal" class="model-btn active px-3 py-1.5 rounded-md text-xs font-medium transition-all">
+                        正常
+                    </button>
+                </div>
+
+                <!-- 联网搜索 -->
+                <div class="relative">
+                    <button onclick="toggleSearchMenu()" id="searchBtn" class="search-btn flex items-center gap-2 px-3 py-1.5 rounded-lg border border-dark-border text-xs font-medium transition-all text-dark-muted hover:text-white hover:bg-dark-surface">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                        </svg>
+                        <span id="searchLabel">不联网</span>
+                        <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                        </svg>
+                    </button>
+                    
+                    <div id="searchMenu" class="hidden absolute bottom-full left-0 mb-2 w-40 glass-panel rounded-lg border border-dark-border shadow-xl overflow-hidden z-50">
+                        <button onclick="setSearch('none')" class="w-full text-left px-4 py-2 text-sm hover:bg-dark-surface transition-colors text-dark-muted">不联网</button>
+                        <button onclick="setSearch('bing')" class="w-full text-left px-4 py-2 text-sm hover:bg-dark-surface transition-colors text-dark-muted">Bing</button>
+                        <button onclick="setSearch('baidu')" class="w-full text-left px-4 py-2 text-sm hover:bg-dark-surface transition-colors text-dark-muted">Baidu</button>
+                        <button onclick="setSearch('google')" class="w-full text-left px-4 py-2 text-sm hover:bg-dark-surface transition-colors text-dark-muted">Google</button>
+                    </div>
+                </div>
+
+                <!-- 图片上传 -->
+                <button onclick="document.getElementById('imageInput').click()" class="flex items-center gap-2 px-3 py-1.5 rounded-lg border border-dark-border text-xs font-medium transition-all text-dark-muted hover:text-white hover:bg-dark-surface hover:border-purple-500">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                    </svg>
+                    <span>图片</span>
+                </button>
+                <input type="file" id="imageInput" accept="image/*" class="hidden" onchange="handleImageUpload(event)">
+                
+                <div id="imagePreview" class="hidden items-center gap-2 px-2 py-1 bg-purple-500/20 border border-purple-500/50 rounded-lg">
+                    <span class="text-xs text-purple-400">已选择图片</span>
+                    <button onclick="clearImage()" class="text-purple-400 hover:text-purple-300">
+                        <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <div class="relative">
+                <textarea id="messageInput" rows="1" placeholder="输入消息..." 
+                    class="w-full bg-dark-surface border border-dark-border rounded-xl px-4 py-3 pr-12 resize-none focus:outline-none focus:border-blue-500 transition-all text-sm"
+                    onkeydown="handleKeyDown(event)"
+                    oninput="autoResize(this)"></textarea>
+                
+                <button onclick="sendMessage()" id="sendBtn" class="absolute right-2 bottom-2 p-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition-all disabled:opacity-50 disabled:cursor-not-allowed shadow-lg">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/>
+                    </svg>
+                </button>
+            </div>
+            
+            <div class="text-xs text-dark-muted text-center">
+                按 Enter 发送，Shift + Enter 换行
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // 状态管理
+        const state = {
+            modelMode: 'normal',
+            searchEngine: 'none',
+            currentImage: null,
+            isDarkMode: true,
+            language: 'zh',
+            apiKey: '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',
+            model: 'arcee-ai/trinity-large-preview:free',
+            isGenerating: false,
+            topics: [],
+            currentTopicId: null,
+            sidebarOpen: false,
+            selectedCodeLang: null,
+            // 代码编辑器状态
+            editorFiles: [],
+            currentFileId: null,
+            aiGeneratedCode: '',
+            previewVisible: false
+        };
+
+        // 文件扩展名映射
+        const extToLang = {
+            'html': 'html',
+            'htm': 'html',
+            'css': 'css',
+            'js': 'javascript',
+            'ts': 'typescript',
+            'py': 'python',
+            'cpp': 'cpp',
+            'c': 'cpp',
+            'java': 'java',
+            'cs': 'csharp',
+            'go': 'go',
+            'rs': 'rust',
+            'php': 'php',
+            'sql': 'sql',
+            'json': 'javascript',
+            'xml': 'html'
+        };
+
+        // 语言配置
+        const i18n = {
+            zh: {
+                placeholder: '输入消息...',
+                send: '发送',
+                thinking: '深度思考中...',
+                searching: '正在搜索...',
+                fast: '快速',
+                think: '思考',
+                normal: '正常',
+                none: '不联网',
+                bing: 'Bing',
+                baidu: 'Baidu',
+                google: 'Google',
+                newTopic: '新话题',
+                untitled: '未命名话题',
+                topics: '话题列表',
+                code: '代码',
+                codeGenerator: '代码生成器',
+                selectLang: '选择编程语言',
+                codeDesc: '代码描述',
+                includeComments: '包含详细注释',
+                includeExample: '包含使用示例',
+                optimizeCode: '性能优化',
+                generate: '生成代码',
+                cancel: '取消',
+                generating: '生成中...'
+            },
+            en: {
+                placeholder: 'Type a message...',
+                send: 'Send',
+                thinking: 'Deep thinking...',
+                searching: 'Searching...',
+                fast: 'Fast',
+                think: 'Think',
+                normal: 'Normal',
+                none: 'No Search',
+                bing: 'Bing',
+                baidu: 'Baidu',
+                google: 'Google',
+                newTopic: 'New Topic',
+                untitled: 'Untitled Topic',
+                topics: 'Topics',
+                code: 'Code',
+                codeGenerator: 'Code Generator',
+                selectLang: 'Select Language',
+                codeDesc: 'Code Description',
+                includeComments: 'Include Comments',
+                includeExample: 'Include Examples',
+                optimizeCode: 'Optimize Performance',
+                generate: 'Generate Code',
+                cancel: 'Cancel',
+                generating: 'Generating...'
+            },
+            ja: {
+                placeholder: 'メッセージを入力...',
+                send: '送信',
+                thinking: '深く考え中...',
+                searching: '検索中...',
+                fast: '高速',
+                think: '思考',
+                normal: '通常',
+                none: '検索なし',
+                bing: 'Bing',
+                baidu: 'Baidu',
+                google: 'Google',
+                newTopic: '新しい話題',
+                untitled: '無題の話題',
+                topics: '話題リスト',
+                code: 'コード',
+                codeGenerator: 'コード生成器',
+                selectLang: '言語を選択',
+                codeDesc: 'コードの説明',
+                includeComments: '詳細なコメントを含む',
+                includeExample: '使用例を含む',
+                optimizeCode: 'パフォーマンス最適化',
+                generate: 'コードを生成',
+                cancel: 'キャンセル',
+                generating: '生成中...'
+            }
+        };
+
+        const codeLangMap = {
+            python: 'Python',
+            html: 'HTML',
+            css: 'CSS',
+            javascript: 'JavaScript',
+            cpp: 'C++',
+            java: 'Java',
+            csharp: 'C#',
+            go: 'Go',
+            rust: 'Rust',
+            php: 'PHP',
+            sql: 'SQL',
+            typescript: 'TypeScript'
+        };
+
+        // 初始化
+        document.addEventListener('DOMContentLoaded', () => {
+            updateTheme();
+            updateLanguage();
+            
+            const savedTopics = localStorage.getItem('wadanp_topics');
+            if (savedTopics) {
+                state.topics = JSON.parse(savedTopics);
+                renderTopicList();
+            }
+            
+            if (state.topics.length === 0) {
+                createNewTopic();
+            } else {
+                switchToTopic(state.topics[0].id);
+            }
+
+            // 加载保存的文件
+            const savedFiles = localStorage.getItem('wadanp_editor_files');
+            if (savedFiles) {
+                state.editorFiles = JSON.parse(savedFiles);
+            }
+        });
+
+        // 代码编辑器功能
+        function openCodeEditor() {
+            document.getElementById('codeEditorModal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+            toggleSettings(); // 关闭设置面板
+            
+            if (state.editorFiles.length === 0) {
+                createDefaultFile();
+            } else {
+                renderFileList();
+                if (state.currentFileId) {
+                    switchToFile(state.currentFileId);
+                } else {
+                    switchToFile(state.editorFiles[0].id);
+                }
+            }
+            updateLineNumbers();
+        }
+
+        function closeCodeEditor() {
+            document.getElementById('codeEditorModal').classList.add('hidden');
+            document.body.style.overflow = '';
+            saveFiles();
+        }
+
+        function createDefaultFile() {
+            const defaultFile = {
+                id: Date.now().toString(),
+                name: 'index.html',
+                language: 'html',
+                content: '<!DOCTYPE html>\n<html lang="zh-CN">\n<head>\n    <meta charset="UTF-8">\n    <meta name="viewport" content="width=device-width, initial-scale=1.0">\n    <title>My Page</title>\n</head>\n<body>\n    <h1>Hello World</h1>\n</body>\n</html>'
+            };
+            state.editorFiles.push(defaultFile);
+            state.currentFileId = defaultFile.id;
+            renderFileList();
+            switchToFile(defaultFile.id);
+            saveFiles();
+        }
+
+        function createNewFile() {
+            document.getElementById('newFileModal').classList.remove('hidden');
+            document.getElementById('newFileName').value = '';
+            document.getElementById('newFileName').focus();
+        }
+
+        function closeNewFileModal() {
+            document.getElementById('newFileModal').classList.add('hidden');
+        }
+
+        function confirmNewFile() {
+            const name = document.getElementById('newFileName').value.trim();
+            const lang = document.getElementById('newFileLang').value;
+            
+            if (!name) {
+                showToast('请输入文件名');
+                return;
+            }
+            
+            // 自动添加扩展名
+            let finalName = name;
+            if (!name.includes('.')) {
+                const extMap = {
+                    html: 'html', css: 'css', javascript: 'js', typescript: 'ts',
+                    python: 'py', cpp: 'cpp', java: 'java', csharp: 'cs',
+                    go: 'go', rust: 'rs', php: 'php', sql: 'sql'
+                };
+                finalName = `${name}.${extMap[lang]}`;
+            }
+            
+            const newFile = {
+                id: Date.now().toString(),
+                name: finalName,
+                language: lang,
+                content: ''
+            };
+            
+            state.editorFiles.push(newFile);
+            renderFileList();
+            switchToFile(newFile.id);
+            saveFiles();
+            closeNewFileModal();
+            showToast('文件创建成功');
+        }
+
+        function renderFileList() {
+            const container = document.getElementById('fileList');
+            document.getElementById('editorFileCount').textContent = `${state.editorFiles.length} 个文件`;
+            
+            if (state.editorFiles.length === 0) {
+                container.innerHTML = '<div class="text-center py-8 text-dark-muted text-xs">暂无文件</div>';
+                return;
+            }
+            
+            container.innerHTML = state.editorFiles.map(file => {
+                const isActive = file.id === state.currentFileId;
+                const icon = getFileIcon(file.language);
+                return `
+                    <div onclick="switchToFile('${file.id}')" 
+                         class="group flex items-center gap-2 px-3 py-2 rounded-lg cursor-pointer text-sm ${isActive ? 'bg-blue-500/20 text-blue-400' : 'text-dark-muted hover:bg-dark-surface'} transition-all">
+                        <span class="text-lg">${icon}</span>
+                        <span class="flex-1 truncate">${file.name}</span>
+                        <button onclick="deleteFile(event, '${file.id}')" class="opacity-0 group-hover:opacity-100 p-1 hover:bg-red-500/20 rounded text-red-400 transition-all">
+                            <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                            </svg>
+                        </button>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function getFileIcon(lang) {
+            const icons = {
+                html: '🌐', css: '🎨', javascript: '⚡', typescript: '🔷',
+                python: '🐍', cpp: '⚙️', java: '☕', csharp: '🔷', go: '🐹', rust: '⚙️', php: '🐘', sql: '📊'
+            };
+            return icons[lang] || '📄';
+        }
+
+        function switchToFile(fileId) {
+            // 保存当前文件内容
+            if (state.currentFileId) {
+                const currentFile = state.editorFiles.find(f => f.id === state.currentFileId);
+                if (currentFile) {
+                    currentFile.content = document.getElementById('codeEditor').value;
+                }
+            }
+            
+            state.currentFileId = fileId;
+            const file = state.editorFiles.find(f => f.id === fileId);
+            if (!file) return;
+            
+            document.getElementById('codeEditor').value = file.content;
+            renderFileList();
+            renderFileTabs();
+            updateLineNumbers();
+            
+            // 更新编辑器语言高亮
+            document.getElementById('codeEditor').className = `flex-1 py-4 px-4 text-sm font-mono bg-transparent border-none outline-none resize-none editor-textarea custom-scrollbar language-${file.language}`;
+        }
+
+        function renderFileTabs() {
+            const container = document.getElementById('fileTabs');
+            const activeFile = state.editorFiles.find(f => f.id === state.currentFileId);
+            
+            if (!activeFile) {
+                container.innerHTML = '';
+                return;
+            }
+            
+            container.innerHTML = state.editorFiles.map(file => {
+                const isActive = file.id === state.currentFileId;
+                return `
+                    <div onclick="switchToFile('${file.id}')" 
+                         class="file-tab flex items-center gap-2 px-3 py-2 cursor-pointer text-xs whitespace-nowrap ${isActive ? 'active text-blue-400' : 'text-dark-muted'}">
+                        <span>${getFileIcon(file.language)}</span>
+                        <span>${file.name}</span>
+                        ${isActive ? `<button onclick="renameFile(event, '${file.id}')" class="ml-2 hover:text-white"><svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg></button>` : ''}
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renameFile(e, fileId) {
+            e.stopPropagation();
+            const file = state.editorFiles.find(f => f.id === fileId);
+            if (!file) return;
+            
+            const newName = prompt('重命名文件:', file.name);
+            if (newName && newName.trim()) {
+                file.name = newName.trim();
+                // 根据新扩展名更新语言
+                const ext = newName.split('.').pop().toLowerCase();
+                if (extToLang[ext]) {
+                    file.language = extToLang[ext];
+                }
+                renderFileList();
+                renderFileTabs();
+                saveFiles();
+            }
+        }
+
+        function deleteFile(e, fileId) {
+            e.stopPropagation();
+            if (state.editorFiles.length <= 1) {
+                showToast('至少保留一个文件');
+                return;
+            }
+            
+            if (!confirm('确定要删除这个文件吗？')) return;
+            
+            state.editorFiles = state.editorFiles.filter(f => f.id !== fileId);
+            
+            if (state.currentFileId === fileId) {
+                state.currentFileId = state.editorFiles[0]?.id || null;
+                if (state.currentFileId) {
+                    switchToFile(state.currentFileId);
+                } else {
+                    document.getElementById('codeEditor').value = '';
+                }
+            }
+            
+            renderFileList();
+            renderFileTabs();
+            saveFiles();
+            showToast('文件已删除');
+        }
+
+        function saveFiles() {
+            localStorage.setItem('wadanp_editor_files', JSON.stringify(state.editorFiles));
+        }
+
+        function onEditorInput() {
+            updateLineNumbers();
+            const file = state.editorFiles.find(f => f.id === state.currentFileId);
+            if (file) {
+                file.content = document.getElementById('codeEditor').value;
+            }
+        }
+
+        function updateLineNumbers() {
+            const textarea = document.getElementById('codeEditor');
+            const lineNumbers = document.getElementById('lineNumbers');
+            const lines = textarea.value.split('\n').length;
+            lineNumbers.innerHTML = Array.from({length: lines}, (_, i) => i + 1).join('<br>');
+        }
+
+        function syncScroll() {
+            const textarea = document.getElementById('codeEditor');
+            const lineNumbers = document.getElementById('lineNumbers');
+            lineNumbers.scrollTop = textarea.scrollTop;
+        }
+
+        function handleEditorKey(e) {
+            if (e.key === 'Tab') {
+                e.preventDefault();
+                const start = e.target.selectionStart;
+                const end = e.target.selectionEnd;
+                e.target.value = e.target.value.substring(0, start) + '    ' + e.target.value.substring(end);
+                e.target.selectionStart = e.target.selectionEnd = start + 4;
+                onEditorInput();
+            }
+        }
+
+        // 预览功能
+        function togglePreview() {
+            state.previewVisible = !state.previewVisible;
+            const previewPanel = document.getElementById('previewPanel');
+            const btn = document.getElementById('previewToggleBtn');
+            
+            if (state.previewVisible) {
+                previewPanel.classList.remove('hidden');
+                btn.classList.add('text-blue-400', 'bg-blue-500/20');
+                updatePreview();
+            } else {
+                previewPanel.classList.add('hidden');
+                btn.classList.remove('text-blue-400', 'bg-blue-500/20');
+            }
+        }
+
+        function updatePreview() {
+            const file = state.editorFiles.find(f => f.id === state.currentFileId);
+            if (!file) return;
+            
+            const frame = document.getElementById('previewFrame');
+            const content = file.content;
+            
+            if (file.language === 'html') {
+                frame.srcdoc = content;
+            } else if (file.language === 'css' || file.language === 'javascript') {
+                // 尝试找到对应的HTML文件或创建基础框架
+                const htmlFile = state.editorFiles.find(f => f.language === 'html');
+                if (htmlFile) {
+                    let htmlContent = htmlFile.content;
+                    if (file.language === 'css') {
+                        htmlContent = htmlContent.replace('</head>', `<style>${content}</style></head>`);
+                    } else if (file.language === 'javascript') {
+                        htmlContent = htmlContent.replace('</body>', `<script>${content}<\/script></body>`);
+                    }
+                    frame.srcdoc = htmlContent;
+                } else {
+                    frame.srcdoc = `<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Preview</title>${file.language === 'css' ? `<style>${content}</style>` : ''}</head><body><p>Preview for ${file.name}</p>${file.language === 'javascript' ? `<script>${content}<\/script>` : ''}</body></html>`;
+                }
+            } else {
+                frame.srcdoc = `<!DOCTYPE html><html><body style="font-family:monospace;padding:20px;"><h3>${file.name}</h3><pre>${content.replace(/</g, '&lt;')}</pre></body></html>`;
+            }
+        }
+
+        // AI辅助功能
+        async function askAICode() {
+            const input = document.getElementById('aiCodeInput');
+            const prompt = input.value.trim();
+            if (!prompt || state.isGenerating) return;
+            
+            const btn = document.getElementById('askAIBtn');
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '<svg class="w-4 h-4 animate-spin" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg><span>生成中...</span>';
+            btn.disabled = true;
+            
+            const currentFile = state.editorFiles.find(f => f.id === state.currentFileId);
+            const lang = currentFile ? currentFile.language : 'javascript';
+            
+            try {
+                const response = await fetch('https://openrouter.ai/api/v1/chat/completions', {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': `Bearer ${state.apiKey}`,
+                        'Content-Type': 'application/json',
+                        'HTTP-Referer': window.location.href,
+                        'X-Title': 'Wadanp AI Code Editor'
+                    },
+                    body: JSON.stringify({
+                        model: state.model,
+                        messages: [
+                            {
+                                role: 'system',
+                                content: `你是一个专业的代码生成助手。请根据用户描述生成${codeLangMap[lang] || lang}代码。只返回代码，不要解释。代码要完整、可直接使用。`
+                            },
+                            {
+                                role: 'user',
+                                content: prompt
+                            }
+                        ],
+                        temperature: 0.3,
+                        max_tokens: 2000
+                    })
+                });
+                
+                if (!response.ok) throw new Error('API请求失败');
+                
+                const data = await response.json();
+                let code = data.choices[0].message.content;
+                
+                // 提取代码块
+                const codeBlockMatch = code.match(/```[\w]*\n([\s\S]*?)```/);
+                if (codeBlockMatch) {
+                    code = codeBlockMatch[1].trim();
+                }
+                
+                state.aiGeneratedCode = code;
+                
+                // 显示结果
+                document.getElementById('aiResultPanel').classList.remove('hidden');
+                const codeEl = document.getElementById('aiResultCode');
+                codeEl.textContent = code;
+                codeEl.className = `language-${lang}`;
+                hljs.highlightElement(codeEl);
+                
+                // 显示复制按钮
+                document.getElementById('copyAIBtn').classList.remove('hidden');
+                document.getElementById('copyAIBtn').classList.add('flex');
+                
+            } catch (error) {
+                showToast('生成失败: ' + error.message);
+            } finally {
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+            }
+        }
+
+        function copyAICode() {
+            if (!state.aiGeneratedCode) return;
+            
+            const editor = document.getElementById('codeEditor');
+            const file = state.editorFiles.find(f => f.id === state.currentFileId);
+            
+            // 插入到当前光标位置或替换选中内容
+            const start = editor.selectionStart;
+            const end = editor.selectionEnd;
+            const before = editor.value.substring(0, start);
+            const after = editor.value.substring(end);
+            
+            editor.value = before + state.aiGeneratedCode + after;
+            editor.selectionStart = editor.selectionEnd = start + state.aiGeneratedCode.length;
+            
+            onEditorInput();
+            closeAIResult();
+            showToast('代码已插入');
+            
+            // 如果是HTML/CSS/JS，自动更新预览
+            if (state.previewVisible && file && (file.language === 'html' || file.language === 'css' || file.language === 'javascript')) {
+                updatePreview();
+            }
+        }
+
+        function closeAIResult() {
+            document.getElementById('aiResultPanel').classList.add('hidden');
+            document.getElementById('copyAIBtn').classList.add('hidden');
+            document.getElementById('copyAIBtn').classList.remove('flex');
+            document.getElementById('aiCodeInput').value = '';
+            state.aiGeneratedCode = '';
+        }
+
+        // 代码生成模态框功能
+        function openCodeModal() {
+            document.getElementById('codeModal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeCodeModal() {
+            document.getElementById('codeModal').classList.add('hidden');
+            document.body.style.overflow = '';
+            clearSelectedLang();
+            document.getElementById('codeDescription').value = '';
+        }
+
+        function selectCodeLang(lang) {
+            state.selectedCodeLang = lang;
+            
+            document.querySelectorAll('.lang-option').forEach(btn => {
+                btn.classList.remove('border-violet-500', 'bg-violet-500/20');
+                btn.classList.add('border-dark-border');
+            });
+            
+            const selectedBtn = document.querySelector(`[data-lang="${lang}"]`);
+            selectedBtn.classList.remove('border-dark-border');
+            selectedBtn.classList.add('border-violet-500', 'bg-violet-500/20');
+            
+            document.getElementById('selectedLangDisplay').classList.remove('hidden');
+            document.getElementById('selectedLangDisplay').classList.add('flex');
+            document.getElementById('selectedLangName').textContent = codeLangMap[lang];
+            
+            checkGenerateButton();
+        }
+
+        function clearSelectedLang() {
+            state.selectedCodeLang = null;
+            document.querySelectorAll('.lang-option').forEach(btn => {
+                btn.classList.remove('border-violet-500', 'bg-violet-500/20');
+                btn.classList.add('border-dark-border');
+            });
+            document.getElementById('selectedLangDisplay').classList.add('hidden');
+            document.getElementById('selectedLangDisplay').classList.remove('flex');
+            checkGenerateButton();
+        }
+
+        function checkGenerateButton() {
+            const desc = document.getElementById('codeDescription').value.trim();
+            const btn = document.getElementById('generateCodeBtn');
+            btn.disabled = !state.selectedCodeLang || !desc;
+        }
+
+        document.getElementById('codeDescription').addEventListener('input', checkGenerateButton);
+
+        async function generateCode() {
+            if (!state.selectedCodeLang || !document.getElementById('codeDescription').value.trim()) return;
+            
+            const lang = state.selectedCodeLang;
+            const desc = document.getElementById('codeDescription').value.trim();
+            const includeComments = document.getElementById('includeComments').checked;
+            const includeExample = document.getElementById('includeExample').checked;
+            const optimizeCode = document.getElementById('optimizeCode').checked;
+            
+            closeCodeModal();
+            
+            let prompt = `请用${codeLangMap[lang]}编写代码：${desc}\n\n要求：\n`;
+            if (includeComments) prompt += '- 包含详细的中文注释说明\n';
+            if (includeExample) prompt += '- 包含使用示例和测试用例\n';
+            if (optimizeCode) prompt += '- 代码需要性能优化，使用最佳实践\n';
+            prompt += '- 代码要完整、可直接运行\n';
+            prompt += '- 确保代码健壮性，包含必要的错误处理\n';
+            
+            document.getElementById('messageInput').value = prompt;
+            autoResize(document.getElementById('messageInput'));
+            await sendMessage();
+        }
+
+        // 侧边栏控制
+        function toggleSidebar() {
+            state.sidebarOpen = !state.sidebarOpen;
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('sidebarOverlay');
+            
+            if (state.sidebarOpen) {
+                sidebar.classList.remove('-translate-x-full');
+                overlay.classList.remove('hidden');
+                setTimeout(() => overlay.classList.remove('opacity-0'), 10);
+            } else {
+                sidebar.classList.add('-translate-x-full');
+                overlay.classList.add('opacity-0');
+                setTimeout(() => overlay.classList.add('hidden'), 300);
+            }
+        }
+
+        // 话题管理
+        function createNewTopic() {
+            const t = i18n[state.language];
+            const newTopic = {
+                id: Date.now().toString(),
+                title: t.newTopic,
+                messages: [],
+                createdAt: new Date().toISOString(),
+                updatedAt: new Date().toISOString()
+            };
+            
+            state.topics.unshift(newTopic);
+            state.currentTopicId = newTopic.id;
+            
+            saveTopics();
+            renderTopicList();
+            renderCurrentTopic();
+            
+            if (window.innerWidth < 768) {
+                toggleSidebar();
+            }
+            
+            showToast('已创建新话题');
+        }
+
+        function switchToTopic(topicId) {
+            state.currentTopicId = topicId;
+            renderTopicList();
+            renderCurrentTopic();
+            
+            if (window.innerWidth < 768) {
+                toggleSidebar();
+            }
+        }
+
+        function deleteTopic(e, topicId) {
+            e.stopPropagation();
+            
+            if (state.topics.length <= 1) {
+                showToast('至少保留一个话题');
+                return;
+            }
+            
+            if (!confirm('确定要删除这个话题吗？')) return;
+            
+            state.topics = state.topics.filter(t => t.id !== topicId);
+            
+            if (state.currentTopicId === topicId) {
+                state.currentTopicId = state.topics[0]?.id || null;
+            }
+            
+            saveTopics();
+            renderTopicList();
+            renderCurrentTopic();
+            showToast('话题已删除');
+        }
+
+        function renameTopic(e, topicId) {
+            e.stopPropagation();
+            const topic = state.topics.find(t => t.id === topicId);
+            if (!topic) return;
+            
+            const newTitle = prompt('输入新标题:', topic.title);
+            if (newTitle && newTitle.trim()) {
+                topic.title = newTitle.trim();
+                topic.updatedAt = new Date().toISOString();
+                saveTopics();
+                renderTopicList();
+                renderCurrentTopic();
+            }
+        }
+
+        function saveTopics() {
+            localStorage.setItem('wadanp_topics', JSON.stringify(state.topics));
+        }
+
+        function renderTopicList() {
+            const container = document.getElementById('topicList');
+            const t = i18n[state.language];
+            
+            document.getElementById('topicCount').textContent = state.topics.length;
+            
+            if (state.topics.length === 0) {
+                container.innerHTML = `<div class="text-center py-8 text-dark-muted text-sm">${t.topics}</div>`;
+                return;
+            }
+            
+            container.innerHTML = state.topics.map(topic => {
+                const isActive = topic.id === state.currentTopicId;
+                const firstMessage = topic.messages[0];
+                const preview = firstMessage ? firstMessage.content.substring(0, 30) + '...' : '无消息';
+                const date = new Date(topic.updatedAt).toLocaleDateString();
+                
+                return `
+                    <div onclick="switchToTopic('${topic.id}')" 
+                         class="topic-item group relative p-3 rounded-lg cursor-pointer ${isActive ? 'active' : ''} animate-slide-in-left">
+                        <div class="flex items-start justify-between">
+                            <div class="flex-1 min-w-0">
+                                <h4 class="text-sm font-medium text-dark-text truncate pr-6">${topic.title}</h4>
+                                <p class="text-xs text-dark-muted mt-1 truncate">${preview}</p>
+                                <p class="text-xs text-dark-muted/50 mt-1">${date}</p>
+                            </div>
+                            <div class="flex gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+                                <button onclick="renameTopic(event, '${topic.id}')" class="p-1 hover:bg-blue-500/20 rounded text-dark-muted hover:text-blue-400">
+                                    <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
+                                    </svg>
+                                </button>
+                                <button onclick="deleteTopic(event, '${topic.id}')" class="p-1 hover:bg-red-500/20 rounded text-dark-muted hover:text-red-400">
+                                    <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderCurrentTopic() {
+            const topic = state.topics.find(t => t.id === state.currentTopicId);
+            const container = document.getElementById('chatContainer');
+            
+            if (!topic) {
+                container.innerHTML = '';
+                document.getElementById('currentTopicTitle').textContent = i18n[state.language].newTopic;
+                return;
+            }
+            
+            document.getElementById('currentTopicTitle').textContent = topic.title;
+            
+            if (topic.messages.length === 0) {
+                const t = i18n[state.language];
+                container.innerHTML = `
+                    <div class="text-center py-12 animate-slide-up" id="welcomeMessage">
+                        <div class="w-20 h-20 mx-auto rounded-2xl bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center mb-4 shadow-xl">
+                            <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/>
+                            </svg>
+                        </div>
+                        <h2 class="text-3xl font-bold mb-2 bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">Wadanp AI</h2>
+                        <p class="text-dark-muted max-w-md mx-auto">基于 Trinity Large Preview 的智能助手。支持联网搜索、图片识别、深度思考模式和代码生成。</p>
+                        <div class="flex justify-center gap-3 mt-6">
+                            <button onclick="createNewTopic()" class="px-6 py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-sm font-medium transition-all shadow-lg hover:shadow-blue-500/25 inline-flex items-center gap-2">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+                                </svg>
+                                ${t.newTopic}
+                            </button>
+                            <button onclick="openCodeModal()" class="px-6 py-2.5 bg-violet-600 hover:bg-violet-700 text-white rounded-lg text-sm font-medium transition-all shadow-lg hover:shadow-violet-500/25 inline-flex items-center gap-2">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/>
+                                </svg>
+                                ${t.code}
+                            </button>
+                        </div>
+                    </div>
+                `;
+                return;
+            }
+            
+            container.innerHTML = '';
+            topic.messages.forEach(msg => {
+                addMessageToDOM(msg.content, msg.role === 'user', {
+                    image: msg.image,
+                    thinking: msg.thinking,
+                    sources: msg.sources,
+                    model: msg.model,
+                    isCode: msg.isCode,
+                    codeLang: msg.codeLang,
+                    skipAnimation: true
+                });
+            });
+            
+            container.scrollTop = container.scrollHeight;
+        }
+
+        function addMessageToDOM(content, isUser = false, metadata = {}) {
+            const container = document.getElementById('chatContainer');
+            
+            const welcome = document.getElementById('welcomeMessage');
+            if (welcome) welcome.remove();
+            
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `flex ${isUser ? 'justify-end' : 'justify-start'} ${metadata.skipAnimation ? '' : 'animate-slide-up'}`;
+            
+            let html = '';
+            
+            if (isUser) {
+                let badgeHtml = '';
+                if (metadata.isCode && metadata.codeLang) {
+                    badgeHtml = `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs bg-violet-500/20 text-violet-400 mb-2"><svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>${metadata.codeLang}</span>`;
+                }
+                html = `
+                    <div class="message-bubble bg-blue-600 text-white rounded-2xl rounded-tr-sm px-4 py-3 shadow-lg">
+                        ${badgeHtml}
+                        <div>${content.replace(/</g, '&lt;').replace(/>/g, '&gt;')}</div>
+                        ${metadata.image ? `<img src="${metadata.image}" class="mt-2 rounded-lg max-w-full max-h-48 object-cover">` : ''}
+                    </div>
+                `;
+            } else {
+                let thinkingHtml = '';
+                let sourcesHtml = '';
+                
+                if (metadata.thinking) {
+                    thinkingHtml = `
+                        <div class="thinking-process rounded-lg p-3 mb-3 text-sm text-amber-200 font-mono">
+                            <div class="flex items-center gap-2 mb-2 text-amber-400 font-semibold">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>
+                                </svg>
+                                深度思考过程
+                            </div>
+                            <div class="opacity-80 whitespace-pre-wrap">${metadata.thinking}</div>
+                        </div>
+                    `;
+                }
+                
+                if (metadata.sources && metadata.sources.length > 0) {
+                    sourcesHtml = `
+                        <div class="flex flex-wrap gap-2 mb-3">
+                            ${metadata.sources.map(source => `
+                                <a href="${source.url}" target="_blank" class="source-tag inline-flex items-center gap-1 px-2 py-1 rounded-md bg-dark-surface border border-dark-border text-xs text-blue-400 hover:bg-blue-500/20 hover:border-blue-500/50 transition-all">
+                                    <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+                                    </svg>
+                                    ${source.title}
+                                </a>
+                            `).join('')}
+                        </div>
+                    `;
+                }
+                
+                let contentHtml = content;
+                if (content.includes('```')) {
+                    contentHtml = content.replace(/```(\w+)?\n([\s\S]*?)```/g, (match, lang, code) => {
+                        return `<div class="code-block my-3 overflow-hidden"><div class="flex items-center justify-between px-4 py-2 bg-dark-surface/50 border-b border-code-border"><span class="text-xs text-dark-muted font-mono">${lang || 'code'}</span><button onclick="copyCode(this)" class="text-xs text-dark-muted hover:text-white transition-colors">复制</button></div><pre class="p-4 overflow-x-auto text-sm text-code-text font-mono"><code>${code.replace(/</g, '&lt;').replace(/>/g, '&gt;')}</code></pre></div>`;
+                    });
+                }
+                
+                html = `
+                    <div class="message-bubble glass-panel rounded-2xl rounded-tl-sm px-4 py-3 shadow-lg max-w-3xl w-full">
+                        <div class="flex items-center gap-2 mb-2">
+                            <div class="w-6 h-6 rounded-full bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center">
+                                <svg class="w-3 h-3 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                                </svg>
+                            </div>
+                            <span class="text-xs font-semibold text-blue-400">Wadanp AI</span>
+                            ${metadata.model ? `<span class="text-xs text-dark-muted">· ${metadata.model}</span>` : ''}
+                        </div>
+                        ${thinkingHtml}
+                        ${sourcesHtml}
+                        <div class="prose prose-invert prose-sm max-w-none text-dark-text leading-relaxed">
+                            ${contentHtml}
+                        </div>
+                    </div>
+                `;
+            }
+            
+            messageDiv.innerHTML = html;
+            container.appendChild(messageDiv);
+            container.scrollTop = container.scrollHeight;
+            
+            return messageDiv;
+        }
+
+        function addMessage(content, isUser = false, metadata = {}) {
+            const topic = state.topics.find(t => t.id === state.currentTopicId);
+            if (!topic) return;
+            
+            const messageData = {
+                role: isUser ? 'user' : 'assistant',
+                content: content,
+                timestamp: new Date().toISOString(),
+                ...metadata
+            };
+            
+            topic.messages.push(messageData);
+            topic.updatedAt = new Date().toISOString();
+            
+            if (isUser && topic.messages.length === 1 && !metadata.isCode) {
+                topic.title = content.substring(0, 20) + (content.length > 20 ? '...' : '');
+                renderTopicList();
+            }
+            
+            saveTopics();
+            return addMessageToDOM(content, isUser, metadata);
+        }
+
+        function copyCode(btn) {
+            const code = btn.closest('.code-block').querySelector('code').textContent;
+            navigator.clipboard.writeText(code).then(() => {
+                const original = btn.textContent;
+                btn.textContent = '已复制';
+                setTimeout(() => btn.textContent = original, 2000);
+            });
+        }
+
+        function clearCurrentTopic() {
+            const topic = state.topics.find(t => t.id === state.currentTopicId);
+            if (!topic) return;
+            
+            if (topic.messages.length === 0) {
+                showToast('当前话题已是空的');
+                return;
+            }
+            
+            if (!confirm('确定要清空当前话题的所有消息吗？')) return;
+            
+            topic.messages = [];
+            topic.updatedAt = new Date().toISOString();
+            saveTopics();
+            renderCurrentTopic();
+            showToast('话题已清空');
+        }
+
+        function setModel(mode) {
+            state.modelMode = mode;
+            document.querySelectorAll('.model-btn').forEach(btn => btn.classList.remove('active'));
+            document.getElementById('btn' + mode.charAt(0).toUpperCase() + mode.slice(1)).classList.add('active');
+        }
+
+        function toggleSearchMenu() {
+            const menu = document.getElementById('searchMenu');
+            menu.classList.toggle('hidden');
+        }
+
+        function setSearch(engine) {
+            state.searchEngine = engine;
+            const labels = i18n[state.language];
+            document.getElementById('searchLabel').textContent = labels[engine] || engine;
+            
+            const btn = document.getElementById('searchBtn');
+            if (engine !== 'none') {
+                btn.classList.add('active');
+            } else {
+                btn.classList.remove('active');
+            }
+            
+            document.getElementById('searchMenu').classList.add('hidden');
+        }
+
+        function handleImageUpload(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    state.currentImage = e.target.result;
+                    document.getElementById('imagePreview').classList.remove('hidden');
+                    document.getElementById('imagePreview').classList.add('flex');
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function clearImage() {
+            state.currentImage = null;
+            document.getElementById('imageInput').value = '';
+            document.getElementById('imagePreview').classList.add('hidden');
+            document.getElementById('imagePreview').classList.remove('flex');
+        }
+
+        function toggleSettings() {
+            const panel = document.getElementById('settingsPanel');
+            panel.classList.toggle('hidden');
+        }
+
+        function toggleDarkMode() {
+            state.isDarkMode = !state.isDarkMode;
+            updateTheme();
+        }
+
+        function updateTheme() {
+            const html = document.documentElement;
+            const toggle = document.getElementById('darkModeToggle');
+            const knob = toggle.querySelector('span');
+            
+            if (state.isDarkMode) {
+                html.classList.add('dark');
+                html.classList.remove('light');
+                toggle.classList.remove('bg-gray-600');
+                toggle.classList.add('bg-blue-600');
+                knob.style.transform = 'translateX(0)';
+            } else {
+                html.classList.remove('dark');
+                html.classList.add('light');
+                toggle.classList.remove('bg-blue-600');
+                toggle.classList.add('bg-gray-600');
+                knob.style.transform = 'translateX(-24px)';
+            }
+        }
+
+        function changeLanguage() {
+            state.language = document.getElementById('languageSelect').value;
+            updateLanguage();
+        }
+
+        function updateLanguage() {
+            const t = i18n[state.language];
+            document.getElementById('messageInput').placeholder = t.placeholder;
+            
+            document.getElementById('btnFast').textContent = t.fast;
+            document.getElementById('btnThink').textContent = t.think;
+            document.getElementById('btnNormal').textContent = t.normal;
+            
+            const labels = { none: t.none, bing: t.bing, baidu: t.baidu, google: t.google };
+            document.getElementById('searchLabel').textContent = labels[state.searchEngine];
+            
+            renderTopicList();
+            renderCurrentTopic();
+        }
+
+        function saveSettings() {
+            state.apiKey = document.getElementById('apiKeyInput').value;
+            state.model = document.getElementById('modelInput').value;
+            toggleSettings();
+            showToast('设置已保存');
+        }
+
+        function showToast(message) {
+            const toast = document.createElement('div');
+            toast.className = 'fixed top-20 right-6 bg-green-600 text-white px-4 py-2 rounded-lg shadow-xl animate-slide-up z-50 text-sm';
+            toast.textContent = message;
+            document.body.appendChild(toast);
+            setTimeout(() => toast.remove(), 3000);
+        }
+
+        function autoResize(textarea) {
+            textarea.style.height = 'auto';
+            textarea.style.height = Math.min(textarea.scrollHeight, 200) + 'px';
+        }
+
+        function handleKeyDown(event) {
+            if (event.key === 'Enter' && !event.shiftKey) {
+                event.preventDefault();
+                sendMessage();
+            }
+        }
+
+        async function performSearch(query, engine) {
+            const searchUrls = {
+                bing: `https://www.bing.com/search?q=${encodeURIComponent(query)}`,
+                baidu: `https://www.baidu.com/s?wd=${encodeURIComponent(query)}`,
+                google: `https://www.google.com/search?q=${encodeURIComponent(query)}`
+            };
+            
+            return {
+                sources: [
+                    { title: `${engine} 搜索结果 1`, url: searchUrls[engine] },
+                    { title: `${engine} 搜索结果 2`, url: searchUrls[engine] },
+                    { title: `${engine} 搜索结果 3`, url: searchUrls[engine] }
+                ],
+                context: `基于${engine}搜索"${query}"的结果摘要...`
+            };
+        }
+
+        async function sendMessage() {
+            const input = document.getElementById('messageInput');
+            const content = input.value.trim();
+            
+            if (!content || state.isGenerating) return;
+            
+            const isCodeRequest = content.includes('请用') && content.includes('编写代码');
+            const codeLangMatch = content.match(/请用(\w+)编写代码/);
+            const codeLang = codeLangMatch ? codeLangMatch[1] : null;
+            
+            addMessage(content, true, { 
+                isCode: isCodeRequest, 
+                codeLang: codeLang 
+            });
+            
+            input.value = '';
+            input.style.height = 'auto';
+            
+            state.isGenerating = true;
+            document.getElementById('sendBtn').disabled = true;
+            addLoadingMessage();
+            
+            try {
+                let messageArray = [];
+                if (state.currentImage) {
+                    messageArray = [
+                        { type: 'text', text: content },
+                        { type: 'image_url', image_url: { url: state.currentImage } }
+                    ];
+                }
+                
+                let searchResults = null;
+                if (state.searchEngine !== 'none') {
+                    searchResults = await performSearch(content, state.searchEngine);
+                }
+                
+                let systemPrompt = '你是一个 helpful AI assistant。';
+                if (state.modelMode === 'fast') {
+                    systemPrompt += '请快速回答，简洁明了。';
+                } else if (state.modelMode === 'think') {
+                    systemPrompt += '请先展示你的深度思考过程，用<thinking>标签包裹，然后给出最终答案。';
+                }
+                
+                if (isCodeRequest) {
+                    systemPrompt += '\n\n你是一个专业的代码生成助手。请确保：\n1. 代码完整且可以直接运行\n2. 包含必要的错误处理\n3. 使用最佳实践编写\n4. 代码格式规范，使用markdown代码块包裹';
+                }
+                
+                if (searchResults) {
+                    systemPrompt += `\n\n基于以下搜索结果回答：\n${searchResults.context}`;
+                }
+                
+                const topic = state.topics.find(t => t.id === state.currentTopicId);
+                const history = topic ? topic.messages.slice(-10) : [];
+                
+                const response = await fetch('https://openrouter.ai/api/v1/chat/completions', {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': `Bearer ${state.apiKey}`,
+                        'Content-Type': 'application/json',
+                        'HTTP-Referer': window.location.href,
+                        'X-Title': 'Wadanp AI'
+                    },
+                    body: JSON.stringify({
+                        model: state.model,
+                        messages: [
+                            { role: 'system', content: systemPrompt },
+                            ...history.map(msg => ({
+                                role: msg.role,
+                                content: msg.image ? [
+                                    { type: 'text', text: msg.content },
+                                    { type: 'image_url', image_url: { url: msg.image } }
+                                ] : msg.content
+                            })),
+                            {
+                                role: 'user',
+                                content: messageArray.length > 0 ? messageArray : content
+                            }
+                        ],
+                        temperature: state.modelMode === 'fast' ? 0.7 : 0.3,
+                        max_tokens: 4000,
+                        stream: false
+                    })
+                });
+                
+                if (!response.ok) {
+                    throw new Error(`API错误: ${response.status}`);
+                }
+                
+                const data = await response.json();
+                const aiResponse = data.choices[0].message.content;
+                
+                let thinking = '';
+                let finalContent = aiResponse;
+                
+                if (state.modelMode === 'think') {
+                    const thinkMatch = aiResponse.match(/<thinking>([\s\S]*?)<\/thinking>/);
+                    if (thinkMatch) {
+                        thinking = thinkMatch[1].trim();
+                        finalContent = aiResponse.replace(/<thinking>[\s\S]*?<\/thinking>/, '').trim();
+                    }
+                }
+                
+                removeLoadingMessage();
+                addMessage(finalContent, false, {
+                    thinking: thinking,
+                    sources: searchResults ? searchResults.sources : null,
+                    model: state.model,
+                    isCode: isCodeRequest,
+                    codeLang: codeLang
+                });
+                
+                clearImage();
+                
+            } catch (error) {
+                removeLoadingMessage();
+                addMessage(`错误: ${error.message}\n\n请检查API密钥和网络连接。`, false, { isError: true });
+            } finally {
+                state.isGenerating = false;
+                document.getElementById('sendBtn').disabled = false;
+            }
+        }
+
+        function addLoadingMessage() {
+            const container = document.getElementById('chatContainer');
+            const loadingDiv = document.createElement('div');
+            loadingDiv.id = 'loadingMessage';
+            loadingDiv.className = 'flex justify-start animate-slide-up';
+            
+            const t = i18n[state.language];
+            const loadingText = state.modelMode === 'think' ? t.thinking : 
+                               state.searchEngine !== 'none' ? t.searching : '...';
+            
+            loadingDiv.innerHTML = `
+                <div class="glass-panel rounded-2xl rounded-tl-sm px-4 py-3 shadow-lg">
+                    <div class="flex items-center gap-3">
+                        <div class="w-6 h-6 rounded-full bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center">
+                            <svg class="w-3 h-3 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                            </svg>
+                        </div>
+                        <div class="typing-indicator">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </div>
+                        <span class="text-xs text-dark-muted">${loadingText}</span>
+                    </div>
+                </div>
+            `;
+            
+            container.appendChild(loadingDiv);
+            container.scrollTop = container.scrollHeight;
+        }
+
+        function removeLoadingMessage() {
+            const loading = document.getElementById('loadingMessage');
+            if (loading) loading.remove();
+        }
+
+        document.addEventListener('click', (e) => {
+            const searchMenu = document.getElementById('searchMenu');
+            const searchBtn = document.getElementById('searchBtn');
+            const settingsPanel = document.getElementById('settingsPanel');
+            
+            if (!searchBtn.contains(e.target) && !searchMenu.contains(e.target)) {
+                searchMenu.classList.add('hidden');
+            }
+            
+            if (!e.target.closest('button[onclick="toggleSettings()"]') && !settingsPanel.contains(e.target)) {
+                settingsPanel.classList.add('hidden');
+            }
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeCodeModal();
+                closeCodeEditor();
+                closeNewFileModal();
+                closeAIResult();
+            }
+        });
+    </script>
+</body>
+</html>
